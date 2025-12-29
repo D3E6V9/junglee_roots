@@ -1,0 +1,103 @@
+import React, { createContext, useState, useEffect } from 'react';
+import axiosInstance from '../utils/axiosConfig';
+
+export const AuthContext = createContext();
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    // Check for OAuth callback parameters
+    const params = new URLSearchParams(window.location.search);
+    const oauthToken = params.get('token');
+    const oauthUser = params.get('user');
+    
+    if (oauthToken && oauthUser) {
+      // Handle OAuth callback
+      try {
+        const userData = JSON.parse(decodeURIComponent(oauthUser));
+        setUser(userData);
+        localStorage.setItem('token', oauthToken);
+        localStorage.setItem('user_id', userData.id);
+        // Clean URL
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } catch (error) {
+        console.error('Error parsing OAuth user data:', error);
+      }
+      setLoading(false);
+    } else if (token) {
+      // Fetch user info from backend for session persistence
+      fetch(process.env.REACT_APP_API_URL + '/auth/me', {
+        headers: { Authorization: 'Bearer ' + token }
+      })
+        .then(res => res.ok ? res.json() : null)
+        .then(data => {
+          if (data && data.id) {
+            setUser(data);
+            localStorage.setItem('user_id', data.id);
+          } else {
+            setUser(null);
+            localStorage.removeItem('user_id');
+          }
+        })
+        .catch(() => {
+          setUser(null);
+          localStorage.removeItem('user_id');
+        });
+    }
+    setLoading(false);
+  }, []);
+
+  const login = (userData, token) => {
+    setUser(userData);
+    localStorage.setItem('token', token);
+    if (userData && userData.id) {
+      localStorage.setItem('user_id', userData.id);
+    }
+    if (userData && userData.role === 'admin') {
+      localStorage.setItem('isAdmin', 'true');
+    }
+  };
+
+  const adminLogin = async (email, password) => {
+    try {
+      const response = await axiosInstance.post('/api/admin/login', { email, password });
+      
+      const data = response.data;
+      if (!data.user || !data.token) {
+        throw new Error('Invalid response from server');
+      }
+      
+      setUser(data.user);
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user_id', data.user.id);
+      localStorage.setItem('isAdmin', 'true');
+      return { success: true };
+    } catch (error) {
+      console.error('Admin login error:', error.response?.data || error.message);
+      return { 
+        success: false, 
+        error: error.response?.data?.message || 'Invalid credentials or server error' 
+      };
+    }
+  };
+
+  const logout = () => {
+    setUser(null);
+    localStorage.removeItem('token');
+    localStorage.removeItem('user_id');
+    localStorage.removeItem('isAdmin');
+  };
+
+  const isAdmin = () => {
+    return user?.role === 'admin' || localStorage.getItem('isAdmin') === 'true';
+  };
+
+  return (
+    <AuthContext.Provider value={{ user, login, adminLogin, logout, loading, isAdmin }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}

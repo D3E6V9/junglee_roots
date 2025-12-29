@@ -1,0 +1,73 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - link "Logo":
+      - /url: /
+      - img "Logo"
+    - generic [ref=e4]:
+      - generic:
+        - button
+      - link:
+        - /url: /cart
+      - button "Login" [ref=e5] [cursor=pointer]: Login
+  - generic [ref=e6]:
+    - generic [ref=e7]:
+      - generic [ref=e8]: Your browser does not support the video tag.
+      - generic [ref=e11]:
+        - heading "Artistry in Miniature" [level=1] [ref=e12]
+        - paragraph [ref=e13]: Discover the ancient art of Bonsai cultivation
+        - button "Explore Collection" [ref=e14] [cursor=pointer]
+    - generic [ref=e18]:
+      - heading "Featured Collections" [level=2] [ref=e19]
+      - generic [ref=e21]: No products available at the moment.
+    - generic [ref=e23]:
+      - heading "Our Services" [level=2] [ref=e24]
+      - generic [ref=e25]:
+        - generic [ref=e26] [cursor=pointer]:
+          - img "YoYo" [ref=e28]
+          - generic [ref=e29]:
+            - heading "YoYo" [level=3] [ref=e30]
+            - paragraph [ref=e31]: This is Yoyo
+        - generic [ref=e32] [cursor=pointer]:
+          - img "Money Plant" [ref=e34]
+          - generic [ref=e35]:
+            - heading "Money Plant" [level=3] [ref=e36]
+            - paragraph [ref=e37]: Earn money everyday
+        - generic [ref=e38] [cursor=pointer]:
+          - img "Test" [ref=e40]
+          - generic [ref=e41]:
+            - heading "Test" [level=3] [ref=e42]
+            - paragraph [ref=e43]: Test Description
+    - contentinfo [ref=e44]:
+      - generic [ref=e45]:
+        - generic [ref=e47]:
+          - heading "Visit Our Nursery" [level=3] [ref=e48]
+          - generic [ref=e49]:
+            - generic [ref=e50]:
+              - img [ref=e51]
+              - generic [ref=e53]: 123 Tranquil Gardens Way, Meditation Valley, CA 90210
+            - generic [ref=e54]:
+              - img [ref=e55]
+              - generic [ref=e57]: (555) 123-BONSAI
+        - generic [ref=e59]:
+          - heading "Follow Us" [level=3] [ref=e60]
+          - generic [ref=e61]:
+            - link "Instagram" [ref=e62]:
+              - /url: https://instagram.com
+              - img [ref=e63]
+            - link "Facebook" [ref=e67]:
+              - /url: https://facebook.com
+              - img [ref=e68]
+            - link "YouTube" [ref=e70]:
+              - /url: https://youtube.com
+              - img [ref=e71]
+            - link "LinkedIn" [ref=e73]:
+              - /url: https://linkedin.com
+              - img [ref=e74]
+            - link "TikTok" [ref=e76]:
+              - /url: https://tiktok.com
+              - img [ref=e77]
+        - paragraph [ref=e80]: © 2025 Zen Bonsai. All rights reserved.
+```

@@ -1,0 +1,271 @@
+/* Checkout Page Wrapper - Positioned above interactive background */
+.checkoutPageWrapper {
+  position: relative;
+  z-index: 2;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 72px auto 0 auto;
+  padding: 2rem 1rem;
+}
+
+.loading,
+.empty,
+.message {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.loading {
+  font-size: 1.2rem;
+  color: #2c5530;
+}
+
+.empty h2 {
+  color: #2c5530;
+  margin-bottom: 1rem;
+}
+
+.empty p {
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.empty button,
+.message button {
+  background: #8fa876;
+  color: white;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.empty button:hover,
+.message button:hover {
+  background: #7a9665;
+}
+
+.checkoutContent {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2rem;
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cartSummary {
+  padding: 1.5rem;
+  background: #f8f9f7;
+  border-radius: 8px;
+  height: fit-content;
+  position: sticky;
+  top: 2rem;
+}
+
+.cartSummary h2 {
+  color: #2c5530;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.items {
+  margin-bottom: 1.5rem;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.itemDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.name {
+  font-weight: 600;
+  color: #2c5530;
+  margin-bottom: 0.3rem;
+}
+
+.quantity,
+.selectedSize,
+.selectedPlanter,
+.selectedColor {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.selectedSize,
+.selectedPlanter,
+.selectedColor {
+  color: #8fa876;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+.plantSize {
+  font-weight: 600;
+  color: #2c5530;
+  min-width: 80px;
+  text-align: right;
+}
+
+.totals {
+  padding-top: 1.5rem;
+  border-top: 2px solid #e0e0e0;
+}
+
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  color: #666;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #2c5530;
+}
+
+.checkoutForm {
+  padding: 1.5rem 0;
+}
+
+.checkoutForm h2 {
+  color: #2c5530;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.error {
+  background: #fee;
+  color: #c33;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #c33;
+}
+
+.success {
+  background: #efe;
+  color: #3a3;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #3a3;
+}
+
+.formGroup {
+  margin-bottom: 1.5rem;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #2c5530;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.formGroup input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: #8fa876;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.submitBtn,
+.cancelBtn {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.75rem;
+}
+
+.submitBtn {
+  background: #8fa876;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: #7a9665;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(143, 168, 118, 0.3);
+}
+
+.submitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cancelBtn {
+  background: none;
+  color: #8fa876;
+  border: 2px solid #8fa876;
+}
+
+.cancelBtn:hover:not(:disabled) {
+  background: #8fa876;
+  color: white;
+}
+
+.cancelBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .checkoutContent {
+    grid-template-columns: 1fr;
+  }
+
+  .cartSummary {
+    position: static;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}

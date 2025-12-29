@@ -1,0 +1,78 @@
+/* Wishlist.module.css - Professional, clean wishlist page styling */
+
+/* Wishlist Page Wrapper - Positioned above interactive background */
+.wishlistPageWrapper {
+  position: relative;
+  z-index: 2;
+}
+
+.wishlistPage {
+  max-width: 700px;
+  margin: 72px auto 0 auto;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  padding: 2rem;
+}
+
+.wishlistTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #176a3a;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.wishlistList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.wishlistItem {
+  padding: 1rem 0;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wishlistItem:last-child {
+  border-bottom: none;
+}
+
+.wishlistName {
+  font-size: 1.1rem;
+  color: #234c23;
+  font-weight: 500;
+}
+
+.wishlistEmpty {
+  color: #888;
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.wishlistError {
+  color: #d32f2f;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.wishlistLoginBtn {
+  background: #176a3a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 2rem auto 0;
+  display: block;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.wishlistLoginBtn:hover {
+  background: #14592f;
+}

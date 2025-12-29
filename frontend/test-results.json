@@ -1,0 +1,250 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\HP\\Desktop\\bonsai_fresh\\Bonsai_site\\frontend\\playwright.config.js",
+    "rootDir": "C:/Users/HP/Desktop/bonsai_fresh/Bonsai_site/frontend/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results.json"
+        }
+      ],
+      [
+        "list",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "C:/Users/HP/Desktop/bonsai_fresh/Bonsai_site/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/HP/Desktop/bonsai_fresh/Bonsai_site/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/HP/Desktop/bonsai_fresh/Bonsai_site/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/HP/Desktop/bonsai_fresh/Bonsai_site/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/HP/Desktop/bonsai_fresh/Bonsai_site/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Users/HP/Desktop/bonsai_fresh/Bonsai_site/frontend/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.57.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm start",
+      "url": "http://localhost:3000",
+      "reuseExistingServer": true,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "diagnose.spec.js",
+      "file": "diagnose.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Check console errors and page state",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4577,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "🔴 ERROR: Access to XMLHttpRequest at 'http://localhost:5000/socket.io/?EIO=4&transport=polling&t=gre0e3zd' from origin 'http://localhost:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.\n"
+                    },
+                    {
+                      "text": "🔴 ERROR: Failed to load resource: net::ERR_FAILED\n"
+                    },
+                    {
+                      "text": "🔴 ERROR: Access to XMLHttpRequest at 'http://localhost:5000/socket.io/?EIO=4&transport=polling&t=gre0md5i' from origin 'http://localhost:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.\n"
+                    },
+                    {
+                      "text": "🔴 ERROR: Failed to load resource: net::ERR_FAILED\n"
+                    },
+                    {
+                      "text": "⚠️ HTTP 404: https://res.cloudinary.com/dlwxlut2s/image/upload/c_fill,h_400,q_auto,w_600/v1/bonsai_content/hero_691d9fb63a8657c4cbe7ad6c_1763549111094.jpg?_a=BAMAMiZW0\n"
+                    },
+                    {
+                      "text": "🔴 ERROR: Failed to load resource: the server responded with a status of 404 ()\n"
+                    },
+                    {
+                      "text": "🔴 ERROR: Access to XMLHttpRequest at 'http://localhost:5000/socket.io/?EIO=4&transport=polling&t=grev3tl4' from origin 'http://localhost:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.\n"
+                    },
+                    {
+                      "text": "🔴 ERROR: Failed to load resource: net::ERR_FAILED\n"
+                    },
+                    {
+                      "text": "🔴 ERROR: Failed to load resource: net::ERR_NAME_NOT_RESOLVED\n"
+                    },
+                    {
+                      "text": "🔴 ERROR: Access to XMLHttpRequest at 'http://localhost:5000/socket.io/?EIO=4&transport=polling&t=grf5uk8q' from origin 'http://localhost:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.\n"
+                    },
+                    {
+                      "text": "🔴 ERROR: Failed to load resource: net::ERR_FAILED\n"
+                    },
+                    {
+                      "text": "\n📊 PAGE STRUCTURE:\n"
+                    },
+                    {
+                      "text": "  h1 elements: 1\n"
+                    },
+                    {
+                      "text": "  header elements: 0\n"
+                    },
+                    {
+                      "text": "  footer elements: 1\n"
+                    },
+                    {
+                      "text": "  button elements: 3\n"
+                    },
+                    {
+                      "text": "  CTA elements: 1\n"
+                    },
+                    {
+                      "text": "\n📋 CONSOLE:\n"
+                    },
+                    {
+                      "text": "  Errors: 10\n"
+                    },
+                    {
+                      "text": "  Warnings: 1\n"
+                    },
+                    {
+                      "text": "\n❌ ERRORS FOUND:\n"
+                    },
+                    {
+                      "text": "  1. Access to XMLHttpRequest at 'http://localhost:5000/socket.io/?EIO=4&transport=polling&t=gre0e3zd' from origin 'http://lo\n"
+                    },
+                    {
+                      "text": "  2. Failed to load resource: net::ERR_FAILED\n"
+                    },
+                    {
+                      "text": "  3. Access to XMLHttpRequest at 'http://localhost:5000/socket.io/?EIO=4&transport=polling&t=gre0md5i' from origin 'http://lo\n"
+                    },
+                    {
+                      "text": "  4. Failed to load resource: net::ERR_FAILED\n"
+                    },
+                    {
+                      "text": "  5. Failed to load resource: the server responded with a status of 404 ()\n"
+                    },
+                    {
+                      "text": "  6. Access to XMLHttpRequest at 'http://localhost:5000/socket.io/?EIO=4&transport=polling&t=grev3tl4' from origin 'http://lo\n"
+                    },
+                    {
+                      "text": "  7. Failed to load resource: net::ERR_FAILED\n"
+                    },
+                    {
+                      "text": "  8. Failed to load resource: net::ERR_NAME_NOT_RESOLVED\n"
+                    },
+                    {
+                      "text": "  9. Access to XMLHttpRequest at 'http://localhost:5000/socket.io/?EIO=4&transport=polling&t=grf5uk8q' from origin 'http://lo\n"
+                    },
+                    {
+                      "text": "  10. Failed to load resource: net::ERR_FAILED\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2025-12-04T13:20:29.022Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f135d7ee695952cb3f98-d8d7c6c7219d3c0e6f36",
+          "file": "diagnose.spec.js",
+          "line": 3,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2025-12-04T13:20:26.243Z",
+    "duration": 7795.751,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

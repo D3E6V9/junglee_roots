@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Copy main styles from bonsai.txt for global use */
+body {
+  font-family: 'Georgia', serif;
+  background: #faf9f7;
+  color: #2c3e2d;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  color: #2c5530;
+}
+
+/* Add more styles as needed for layout and responsiveness */

@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Chat API Test</title>
+    <style>body{font-family:system-ui,Arial;padding:16px}textarea{width:100%;height:100px}</style>
+  </head>
+  <body>
+    <h2>Chat API Test</h2>
+    <label>Backend URL (include origin): <input id="origin" value="http://localhost:3001" style="width:400px"/></label>
+    <div>
+      <textarea id="question" placeholder="Ask something about products, promotions, services..."></textarea>
+    </div>
+    <div>
+      <input id="productName" placeholder="Optional productName (safe, <=60 chars)" style="width:400px"/>
+    </div>
+    <button id="send">Send</button>
+    <pre id="out"></pre>
+    <script>
+      document.getElementById('send').addEventListener('click', async () => {
+        const origin = document.getElementById('origin').value;
+        const question = document.getElementById('question').value;
+        const productName = document.getElementById('productName').value;
+        const body = { question };
+        if (productName) body.productName = productName;
+        try {
+          const res = await fetch(origin + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+          const json = await res.json();
+          document.getElementById('out').textContent = JSON.stringify(json, null, 2);
+        } catch (e) {
+          document.getElementById('out').textContent = String(e);
+        }
+      });
+    </script>
+  </body>
+</html>

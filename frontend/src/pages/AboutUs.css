@@ -1,0 +1,145 @@
+/* AboutUs Page Styles */
+
+/* About Page Wrapper - Positioned above interactive background */
+.aboutPageWrapper {
+  position: relative;
+  z-index: 2;
+  padding-top: 72px;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.bg-clip-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Zoom-reveal card styles */
+.zoom-reveal-section {
+  /* no specific styles here; sections manage their own spacing */
+}
+
+.zoom-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1rem;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+.zoom-card {
+  width: min(1100px, 92%);
+  background: rgba(255,255,255,0.9);
+  border-radius: 18px;
+  padding: 3.5rem;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+  transform: scale(0.9);
+  filter: blur(6px);
+  opacity: 0.95;
+  transition: transform 700ms cubic-bezier(0.2,0.9,0.2,1), filter 700ms ease, box-shadow 500ms ease, opacity 500ms ease;
+  will-change: transform, filter, opacity;
+}
+
+.zoom-card.in-view {
+  transform: scale(1);
+  filter: blur(0px);
+  box-shadow: 0 30px 60px rgba(2,6,23,0.12);
+  opacity: 1;
+}
+
+/* Make sure contents inside the card don't reflow awkwardly */
+.zoom-card .icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(16,185,129,0.08);
+}
+
+@media (max-width: 768px) {
+  .zoom-card {
+    padding: 2rem;
+    border-radius: 14px;
+  }
+}
+
+/* Text-only zoom variant: no white card chrome, just text scaling/fading */
+.zoom-card.text-only {
+  background: transparent;
+  box-shadow: none;
+  padding: 4rem 2rem;
+  border-radius: 0.5rem;
+  transform: scale(0.95);
+  filter: blur(4px);
+  opacity: 0.8;
+  transition: transform 700ms cubic-bezier(0.2,0.9,0.2,1), filter 700ms ease, opacity 500ms ease;
+}
+
+.zoom-card.text-only.in-view {
+  transform: scale(1);
+  filter: blur(0px);
+  opacity: 1;
+}
+
+.zoom-card.text-only .icon-wrap {
+  background: transparent;
+  width: 44px;
+  height: 44px;
+}
+
+.zoom-card.text-only h2 {
+  font-size: 3.5rem;
+}
+
+@media (max-width: 768px) {
+  .zoom-card.text-only {
+    padding: 2rem 1.25rem;
+  }
+  .zoom-card.text-only h2 {
+    font-size: 2.25rem;
+  }
+}
+
+/* Lightweight reveal class for existing cards (keeps card chrome intact) */
+.zoom-reveal {
+  transform: scale(0.95);
+  filter: blur(4px);
+  opacity: 0.9;
+  transition: transform 650ms cubic-bezier(0.2,0.9,0.2,1), filter 650ms ease, opacity 450ms ease;
+  will-change: transform, filter, opacity;
+}
+
+.zoom-reveal.in-view {
+  transform: scale(1);
+  filter: blur(0px);
+  opacity: 1;
+}

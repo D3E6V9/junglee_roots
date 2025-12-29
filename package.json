@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongodb": "^7.0.0",
+    "node-fetch": "^2.7.0",
+    "dotenv": "^17.2.3",
+    "express-rate-limit": "^8.2.1",
+    "body-parser": "^2.2.1",
+    "cors": "^2.8.5",
+    "ws": "^8.18.3",
+    "pg": "^8.16.3",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "scripts": {
+    "start-backend": "node backend/index.js",
+    "dev": "concurrently \"cd backend && npm start\" \"cd frontend && npm start\"",
+    "migrate:prices:dry": "node scripts/convert-prices.js --dry",
+    "migrate:prices": "node scripts/convert-prices.js"
+  }
+}

@@ -1,0 +1,105 @@
+const mongoose = require('mongoose');
+require('dotenv').config();
+
+let isConnecting = false;
+
+const connectMongoDB = async (retryCount = 0) => {
+  if (isConnecting) {
+    console.log('Connection attempt already in progress...');
+    return;
+  }
+
+  try {
+    isConnecting = true;
+
+    if (mongoose.connection.readyState === 1) {
+      console.log('Already connected to MongoDB');
+      isConnecting = false;
+      return mongoose.connection;
+    }
+
+    // Clear any existing connections
+    try {
+      await mongoose.connection.close();
+    } catch (err) {
+      console.log('No existing connection to close');
+    }
+
+    console.log('Connecting to MongoDB...');
+    const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/bonsai_db';
+
+    const options = {
+      dbName: 'bonsai_db',
+      serverSelectionTimeoutMS: 30000,
+      maxPoolSize: 50,
+      minPoolSize: 5,
+      heartbeatFrequencyMS: 1000,
+      connectTimeoutMS: 30000,
+      socketTimeoutMS: 30000,
+      family: 4,
+      ssl: true,
+      tls: true,
+      tlsAllowInvalidCertificates: true,
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+      retryWrites: true,
+      w: 'majority',
+      serverApi: { version: '1' }
+    };
+
+    // Set up connection event handlers
+    mongoose.connection.on('error', (err) => {
+      console.error('MongoDB connection error:', err);
+      if (err.message.includes('IP that isn\'t whitelisted')) {
+        console.error('\x1b[31m%s\x1b[0m', 'ERROR: Your IP address is not whitelisted in MongoDB Atlas');
+        console.log('\x1b[33m%s\x1b[0m', 'Please add your IP address to the whitelist in MongoDB Atlas');
+      }
+    });
+
+    mongoose.connection.on('disconnected', () => {
+      console.log('MongoDB disconnected');
+      if (retryCount < 3) {
+        setTimeout(() => connectMongoDB(retryCount + 1), 5000);
+      }
+    });
+
+    // Connect to MongoDB with retry logic
+    let retries = 5;
+    while (retries > 0) {
+      try {
+        const connection = await mongoose.connect(uri, options);
+        console.log('Connected to MongoDB Atlas successfully');
+        
+        // Load models
+        const User = require('../models/mongodb/User');
+        const Product = require('../models/mongodb/Product');
+        const Order = require('../models/mongodb/Order');
+        
+        // Create indexes
+        await Promise.all([
+          User.collection.createIndex({ email: 1 }, { unique: true }),
+          User.collection.createIndex({ googleId: 1 }, { sparse: true }),
+          Product.collection.createIndex({ category: 1 }),
+          Product.collection.createIndex({ status: 1 }),
+          Order.collection.createIndex({ user: 1 }),
+          Order.collection.createIndex({ status: 1 })
+        ]);
+        
+        isConnecting = false;
+        return connection;
+      } catch (error) {
+        console.error(`MongoDB connection attempt failed (${retries} retries left):`, error.message);
+        retries--;
+        if (retries === 0) throw error;
+        await new Promise(resolve => setTimeout(resolve, 5000)); // Wait 5 seconds before retrying
+      }
+    }
+
+  } catch (error) {
+    console.error('MongoDB connection error:', error);
+    isConnecting = false;
+    throw error;
+  }
+};
+
+module.exports = connectMongoDB;

@@ -1,0 +1,67 @@
+{
+  "users": {
+    "id": "uuid",
+    "username": "string",
+    "email": "string",
+    "password_hash": "string",
+    "role": "enum:user|admin",
+    "created_at": "date",
+    "updated_at": "date"
+  },
+  "products": {
+    "id": "uuid",
+    "name": "string",
+    "description": "string",
+    "price": "decimal",
+    "image_url": "string",
+    "stock": "integer",
+    "category": "string",
+    "created_at": "date",
+    "updated_at": "date"
+  },
+  "orders": {
+    "id": "uuid",
+    "user_id": "uuid",
+    "status": "enum:pending|paid|shipped|delivered|cancelled",
+    "total_amount": "decimal",
+    "created_at": "date",
+    "updated_at": "date"
+  },
+  "order_items": {
+    "id": "uuid",
+    "order_id": "uuid",
+    "product_id": "uuid",
+    "quantity": "integer",
+    "price": "decimal"
+  },
+  "cart": {
+    "id": "uuid",
+    "user_id": "uuid",
+    "created_at": "date",
+    "updated_at": "date"
+  },
+  "cart_items": {
+    "id": "uuid",
+    "cart_id": "uuid",
+    "product_id": "uuid",
+    "quantity": "integer"
+  },
+  
+  "promotions": {
+    "id": "uuid",
+    "code": "string",
+    "description": "string",
+    "discount_percent": "decimal",
+    "active": "boolean",
+    "start_date": "date",
+    "end_date": "date"
+  },
+  "analytics_events": {
+    "id": "uuid",
+    "event": "string",
+    "user_id": "uuid|null",
+    "session_id": "string",
+    "data": "json",
+    "timestamp": "date"
+  }
+}

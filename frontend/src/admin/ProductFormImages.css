@@ -1,0 +1,358 @@
+/* ===== MODERN PRODUCT FORM IMAGES CSS ===== */
+
+.image-gallery-section {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(248, 250, 252, 0.8) 100%);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 18px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Current Images Section */
+.current-images {
+  padding: 28px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.current-images h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.current-images h4::before {
+  content: '🖼️';
+  font-size: 14px;
+}
+
+/* Image Grid */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 18px;
+  margin: 0;
+}
+
+.image-item {
+  position: relative;
+  border: 1.5px solid rgba(226, 232, 240, 0.6);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f8fafc;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.image-item:hover {
+  border-color: rgba(16, 185, 129, 0.3);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12);
+  transform: translateY(-2px);
+}
+
+.image-item img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+  background: #f1f5f9;
+}
+
+/* Primary Badge */
+.primary-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+  color: white;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.primary-badge::before {
+  content: '★';
+  font-size: 12px;
+}
+
+/* Image Controls */
+.image-controls {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  justify-content: space-around;
+}
+
+.image-controls button {
+  flex: 1;
+  background: white;
+  border: 1.5px solid rgba(226, 232, 240, 0.6);
+  padding: 8px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 32px;
+}
+
+.image-controls button:hover {
+  background: #10b981;
+  color: white;
+  border-color: #10b981;
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+.image-controls button:active {
+  transform: scale(0.95);
+}
+
+/* Image Title Input */
+.image-title-input {
+  width: 100%;
+  padding: 10px;
+  font-size: 13px;
+  border: none;
+  background: #f8fafc;
+  color: #1e293b;
+  box-sizing: border-box;
+  text-align: center;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.image-title-input:focus {
+  outline: none;
+  background: white;
+  color: #10b981;
+}
+
+.image-title-input::placeholder {
+  color: #cbd5e1;
+}
+
+/* No Images State */
+.no-images {
+  text-align: center;
+  color: #64748b;
+  padding: 48px 24px;
+  font-size: 14px;
+  background: #f8fafc;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.no-images::before {
+  content: '📸';
+  display: block;
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+/* Upload Section */
+.image-upload-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 28px;
+}
+
+.upload-option,
+.url-option {
+  border: 2px dashed rgba(203, 213, 225, 0.5);
+  border-radius: 16px;
+  padding: 28px;
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.8) 0%, rgba(240, 244, 248, 0.6) 100%);
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.upload-option:hover,
+.url-option:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: linear-gradient(135deg, rgba(240, 253, 250, 0.8) 0%, rgba(240, 244, 248, 0.8) 100%);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+}
+
+.upload-option h4,
+.url-option h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.upload-option h4::before {
+  content: '⬆️';
+  font-size: 16px;
+}
+
+.url-option h4::before {
+  content: '🔗';
+  font-size: 16px;
+}
+
+/* Upload Label (Drag-drop zone) */
+.upload-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: white;
+  border: 2px solid rgba(226, 232, 240, 0.6);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+  min-height: 90px;
+  text-align: center;
+}
+
+.upload-label:hover {
+  background: rgba(240, 253, 250, 0.5);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #10b981;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
+}
+
+.upload-label:active {
+  background: rgba(240, 253, 250, 0.8);
+}
+
+.hidden-input {
+  display: none;
+}
+
+/* URL Input Fields */
+.url-option input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(226, 232, 240, 0.6);
+  border-radius: 10px;
+  font-size: 14px;
+  box-sizing: border-box;
+  background: white;
+  color: #1e293b;
+  transition: all 0.3s ease;
+}
+
+.url-option input:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+}
+
+.url-option input::placeholder {
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+/* Action Button (Add URL) */
+.button-small {
+  width: 100%;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.button-small:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+.button-small:active {
+  transform: translateY(0);
+}
+
+.button-small::before {
+  content: '➕';
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .image-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 14px;
+  }
+
+  .image-upload-section {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .image-item img {
+    height: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .image-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .image-item img {
+    height: 80px;
+  }
+
+  .image-controls button {
+    font-size: 12px;
+    padding: 6px 4px;
+  }
+
+  .current-images {
+    padding: 16px;
+  }
+
+  .image-upload-section {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .upload-option,
+  .url-option {
+    padding: 16px;
+  }
+}

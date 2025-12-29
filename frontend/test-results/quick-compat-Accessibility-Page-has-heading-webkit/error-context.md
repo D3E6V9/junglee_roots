@@ -1,0 +1,86 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - link "Logo":
+      - /url: /
+      - img "Logo"
+    - list [ref=e4]:
+      - listitem [ref=e5]:
+        - link "Home" [ref=e6]:
+          - /url: /
+      - listitem [ref=e7]:
+        - link "Collections" [ref=e8]:
+          - /url: /
+      - listitem [ref=e9]:
+        - link "About Us" [ref=e10]:
+          - /url: /about-us
+      - listitem [ref=e11]:
+        - link "Services" [ref=e12]:
+          - /url: /
+    - generic [ref=e13]:
+      - generic:
+        - button
+      - link:
+        - /url: /cart
+      - button "Login" [ref=e14] [cursor=pointer]: Login
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - generic [ref=e17]: Your browser does not support the video tag.
+      - generic [ref=e20]:
+        - heading "Artistry in Miniature" [level=1] [ref=e21]
+        - paragraph [ref=e22]: Discover the ancient art of Bonsai cultivation
+        - button "Explore Collection" [ref=e23] [cursor=pointer]
+    - generic [ref=e27]:
+      - heading "Featured Collections" [level=2] [ref=e28]
+      - generic [ref=e30]: No products available at the moment.
+    - generic [ref=e32]:
+      - heading "Our Services" [level=2] [ref=e33]
+      - generic [ref=e34]:
+        - generic [ref=e35] [cursor=pointer]:
+          - img "YoYo" [ref=e37]
+          - generic [ref=e38]:
+            - heading "YoYo" [level=3] [ref=e39]
+            - paragraph [ref=e40]: This is Yoyo
+        - generic [ref=e41] [cursor=pointer]:
+          - img "Money Plant" [ref=e43]
+          - generic [ref=e44]:
+            - heading "Money Plant" [level=3] [ref=e45]
+            - paragraph [ref=e46]: Earn money everyday
+        - generic [ref=e47] [cursor=pointer]:
+          - img "Test" [ref=e49]
+          - generic [ref=e50]:
+            - heading "Test" [level=3] [ref=e51]
+            - paragraph [ref=e52]: Test Description
+    - contentinfo [ref=e53]:
+      - generic [ref=e54]:
+        - generic [ref=e56]:
+          - heading "Visit Our Nursery" [level=3] [ref=e57]
+          - generic [ref=e58]:
+            - generic [ref=e59]:
+              - img [ref=e60]
+              - generic [ref=e62]: 123 Tranquil Gardens Way, Meditation Valley, CA 90210
+            - generic [ref=e63]:
+              - img [ref=e64]
+              - generic [ref=e66]: (555) 123-BONSAI
+        - generic [ref=e68]:
+          - heading "Follow Us" [level=3] [ref=e69]
+          - generic [ref=e70]:
+            - link "Instagram" [ref=e71]:
+              - /url: https://instagram.com
+              - img [ref=e72]
+            - link "Facebook" [ref=e76]:
+              - /url: https://facebook.com
+              - img [ref=e77]
+            - link "YouTube" [ref=e79]:
+              - /url: https://youtube.com
+              - img [ref=e80]
+            - link "LinkedIn" [ref=e82]:
+              - /url: https://linkedin.com
+              - img [ref=e83]
+            - link "TikTok" [ref=e85]:
+              - /url: https://tiktok.com
+              - img [ref=e86]
+        - paragraph [ref=e89]: © 2025 Zen Bonsai. All rights reserved.
+```

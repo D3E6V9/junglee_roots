@@ -1,0 +1,541 @@
+/* Import the CSS from your bonsai.txt here or copy the styles for the main layout */
+body {
+  font-family: 'Georgia', serif;
+  background: #f0f7f5;
+  color: #2c3e2d;
+  margin: 0;
+  padding: 0;
+}
+
+/* Add more styles as needed for layout and responsiveness */
+
+/* --- Junglee Landing Page Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Georgia', serif;
+    line-height: 1.6;
+    color: #2c3e2d;
+    background: #f0f7f5;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+header {
+    background: #6facb0;
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+}
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+.nav-links a:hover {
+    color: #e0f2f1;
+}
+.hero {
+    height: 100vh;
+    background: linear-gradient(135deg, #667d4a 0%, #8fa876 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 20C40 20 30 30 30 40C30 50 40 60 50 60C60 60 70 50 70 40C70 30 60 20 50 20Z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>') repeat;
+    opacity: 0.3;
+}
+.hero-content {
+    z-index: 2;
+    max-width: 600px;
+}
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: #F5F3EE;
+}
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+.cta-button {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    display: inline-block;
+}
+.cta-button:hover {
+    background: white;
+    color: #2c5530;
+    transform: translateY(-2px);
+}
+
+/* Featured Collections Grid */
+.featured-section {
+    padding: 6rem 0;
+    background: #f0f7f5;
+}
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #2c5530;
+    position: relative;
+    font-weight: 700;
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: #8fa876;
+}
+.bonsai-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+.bonsai-card {
+    background: #f8f9f7;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s cubic-bezier(.4,1.4,.6,1), box-shadow 0.3s;
+    cursor: pointer;
+    position: relative;
+}
+.bonsai-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+.card-image {
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(45deg, #f0f4f0, #e8f0e8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: #8fa876;
+    position: relative;
+    overflow: hidden;
+}
+.card-content {
+    padding: 1.5rem;
+}
+.card-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: #2c5530;
+    font-weight: 700;
+}
+.card-description {
+    color: #666;
+    margin-bottom: 1rem;
+    font-size: 0.98rem;
+}
+.card-price {
+    font-weight: bold;
+    color: #8fa876;
+    font-size: 1.1rem;
+}
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+    background: #ff6b6b;
+    z-index: 2;
+}
+.badge.featured {
+    background: #4ecdc4;
+}
+.badge.premium {
+    background: #ff6b6b;
+}
+.badge.new {
+    background: #ff7f50;
+}
+.badge.master {
+    background: #1abc9c;
+}
+
+/* About Section */
+.about-section {
+    padding: 6rem 0;
+    background: #f0f7f5;
+}
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+.about-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: #2c5530;
+    font-weight: 700;
+}
+.about-text p {
+    margin-bottom: 1.5rem;
+    color: #555;
+    line-height: 1.8;
+    font-size: 1.08rem;
+}
+.about-image {
+    background: linear-gradient(45deg, #e8f0e8, #f0f4f0);
+    height: 320px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+        min-width: 0;
+    box-shadow: 0 2px 24px rgba(44,62,45,0.06);
+    position: relative;
+}
+.about-image span {
+    font-size: 6rem;
+    opacity: 0.85;
+}
+
+/* Services Section */
+.services-section {
+    padding: 6rem 0;
+    background: #f0f7f5;
+}
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+.service-card {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 24px rgba(44,62,45,0.08);
+    transition: transform 0.3s cubic-bezier(.4,1.4,.6,1), box-shadow 0.3s;
+    min-height: 220px;
+}
+.service-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 8px 32px rgba(44,62,45,0.13);
+}
+.service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+.service-title {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #2c5530;
+    margin-bottom: 8px;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(to bottom right, rgb(206, 240, 235), rgb(200, 230, 220));
+    color: #2c5530;
+    padding: 2.5rem 0;
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(240, 247, 245, 0), rgba(206, 240, 235, 0.8));
+    pointer-events: none;
+}
+
+/* Footer Top - Visit Our Nursery */
+.footer-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(44, 85, 48, 0.1);
+}
+
+.nursery-info {
+    text-align: center;
+}
+
+.nursery-info h3 {
+    margin-bottom: 1rem;
+    color: #2c5530;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.info-items {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.info-item .icon {
+    width: 24px;
+    height: 24px;
+    color: #66b966;
+    flex-shrink: 0;
+}
+
+/* Footer Middle - Follow Us */
+.footer-middle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.social-section {
+    text-align: center;
+}
+
+.social-section h3 {
+    margin-bottom: 1rem;
+    color: #2c5530;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.social-links-icons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.social-links-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgba(102, 185, 102, 0.15);
+    color: #66b966;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 1.25rem;
+    font-weight: 600;
+    border: 2px solid rgba(102, 185, 102, 0.3);
+}
+
+
+    /* Ensure touch-friendly CTA and mobile legibility */
+    .cta-button {
+        min-height: 44px;
+        padding: 0.9rem 1.6rem;
+    }
+
+    /* Backdrop-filter fallback for browsers that don't support it */
+    @supports not ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+        header {
+            background-color: rgba(111,172,176,0.96);
+            /* slightly opaque fallback to mimic blur effect */
+        }
+    }
+
+    /* Extra small screens tweaks */
+    @media (max-width: 480px) {
+        .hero h1 {
+            font-size: 2rem;
+        }
+        .hero p {
+            font-size: 1rem;
+        }
+        .card-image {
+            height: 140px;
+        }
+        .cta-button {
+            padding: 0.7rem 1rem;
+            font-size: 0.95rem;
+        }
+    }
+.social-links-icons a:hover {
+    background-color: #66b966;
+    color: white;
+    border-color: #66b966;
+    transform: translateY(-5px) scale(1.15);
+    box-shadow: 0 8px 20px rgba(102, 185, 102, 0.4);
+}
+
+.social-link svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1;
+}
+
+.social-links-icons a:focus {
+    outline: 2px solid #66b966;
+    outline-offset: 2px;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Footer Bottom - Copyright */
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+/* Footer Content (kept for compatibility) */
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+    margin-bottom: 1rem;
+    color: #2c5530;
+}
+
+.footer-section p, .footer-section a {
+    color: #555;
+    text-decoration: none;
+    line-height: 1.6;
+}
+
+.footer-section a:hover {
+    color: #2c5530;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .about-image {
+        min-width: 0;
+        margin: 0 auto;
+    }
+}
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+    .bonsai-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Footer Responsive */
+    .info-items {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .info-item {
+        justify-content: center;
+    }
+    
+    .social-links-icons {
+        gap: 1rem;
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.fade-in {
+    animation: fadeInUp 0.6s ease-out;
+}
+.scroll-animate {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.6s cubic-bezier(.4,1.4,.6,1);
+}
+.scroll-animate.active {
+    opacity: 1;
+    transform: translateY(0);
+}

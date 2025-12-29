@@ -1,0 +1,98 @@
+import React from 'react';
+import './NavBar.css';
+
+const NavBar = () => {
+
+  return (
+    <nav className="navbar">
+      <div className="nav-content">
+        {/* Logo */}
+        <div className="logo">
+          <img src="/logo.png" alt="Zen Bonsai" />
+        </div>
+
+        {/* Search */}
+        <div className="search-container">
+          <input type="text" placeholder="Search products..." className="search-input" />
+          <button className="search-button">Search</button>
+        </div>
+
+        {/* User Profile */}
+        <div className="nav-controls" ref={dropdownRef}>
+          {user ? (
+            <div className="profile-section">
+              <button
+                className="profile-button"
+                onClick={() => setShowProfileDropdown(!showProfileDropdown)}
+              >
+                {user.profilePhoto ? (
+                  <img src={user.profilePhoto} alt={user.name} className="profile-photo" />
+                ) : (
+                  <div className="profile-initial">{getUserInitial(user.name || user.username)}</div>
+                )}
+              </button>
+
+              {showProfileDropdown && (
+                <div className="profile-dropdown">
+                  <div className="profile-header">
+                    <div className="profile-photo-large">
+                      {user.profilePhoto ? (
+                        <img src={user.profilePhoto} alt={user.name} />
+                      ) : (
+                        <div className="profile-initial-large">
+                          {getUserInitial(user.name || user.username)}
+                        </div>
+                      )}
+                    </div>
+                    <div className="profile-info">
+                      <h3>{user.name || user.username}</h3>
+                      <p>{user.email}</p>
+                    </div>
+                  </div>
+
+                  <div className="profile-details">
+                    <div className="detail-item">
+                      <span className="detail-icon">✉️</span>
+                      <div>
+                        <p className="detail-label">Email</p>
+                        <p className="detail-value">{user.email}</p>
+                      </div>
+                    </div>
+                    {user.phone && (
+                      <div className="detail-item">
+                        <span className="detail-icon">📞</span>
+                        <div>
+                          <p className="detail-label">Phone</p>
+                          <p className="detail-value">{user.phone}</p>
+                        </div>
+                      </div>
+                    )}
+                    {user.address && (
+                      <div className="detail-item">
+                        <span className="detail-icon">📍</span>
+                        <div>
+                          <p className="detail-label">Address</p>
+                          <p className="detail-value">{user.address}</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <button onClick={logout} className="logout-button">
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <button className="login-button" onClick={() => window.location.href = '/login'}>
+              Login
+            </button>
+          )}
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default NavBar;

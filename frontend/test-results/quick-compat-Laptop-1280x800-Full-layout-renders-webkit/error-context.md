@@ -1,0 +1,157 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - link "Logo" [ref=e4]:
+      - /url: /
+      - img "Logo" [ref=e5]
+    - list [ref=e6]:
+      - listitem [ref=e7]:
+        - link "Home" [ref=e8]:
+          - /url: /
+      - listitem [ref=e9]:
+        - link "Collections" [ref=e10]:
+          - /url: /
+      - listitem [ref=e11]:
+        - link "About Us" [ref=e12]:
+          - /url: /about-us
+      - listitem [ref=e13]:
+        - link "Services" [ref=e14]:
+          - /url: /
+    - generic [ref=e15]:
+      - generic:
+        - button
+      - link:
+        - /url: /cart
+      - button "Login" [ref=e16] [cursor=pointer]: Login
+  - generic [ref=e17]:
+    - generic [ref=e18]:
+      - generic [ref=e19]: Your browser does not support the video tag.
+      - generic [ref=e22]:
+        - heading "Artistry in Miniature" [level=1] [ref=e23]
+        - paragraph [ref=e24]: Discover the ancient art of Bonsai cultivation
+        - button "Explore Collection" [ref=e25] [cursor=pointer]
+    - generic [ref=e27]:
+      - heading "Featured Collections" [level=2] [ref=e28]
+      - generic [ref=e29]:
+        - link "Test Sale Test This is test description Rs. 300Save Rs. 100.00Rs. 200" [ref=e30]:
+          - /url: /product/691c474a0a9c846dc4908ec8
+          - generic [ref=e31] [cursor=pointer]:
+            - generic [ref=e32]:
+              - img "Test" [ref=e33]
+              - generic [ref=e34]: Sale
+            - generic [ref=e35]:
+              - heading "Test" [level=3] [ref=e36]
+              - paragraph [ref=e37]: This is test description
+              - generic [ref=e38]:
+                - generic [ref=e39]: Rs. 300
+                - generic [ref=e40]: Save Rs. 100.00
+                - generic [ref=e41]: Rs. 200
+        - link "ashok Sale ashok trdghjkhkl Rs. 1200Save Rs. 1180.00Rs. 20" [ref=e42]:
+          - /url: /product/69295b6e932123b4bf7897b0
+          - generic [ref=e43] [cursor=pointer]:
+            - generic [ref=e44]:
+              - img "ashok" [ref=e45]
+              - generic [ref=e46]: Sale
+            - generic [ref=e47]:
+              - heading "ashok" [level=3] [ref=e48]
+              - paragraph [ref=e49]: trdghjkhkl
+              - generic [ref=e50]:
+                - generic [ref=e51]: Rs. 1200
+                - generic [ref=e52]: Save Rs. 1180.00
+                - generic [ref=e53]: Rs. 20
+        - link "Test1 Test1 This is test one Rs. 300" [ref=e54]:
+          - /url: /product/692e8f54a12961fad5483110
+          - generic [ref=e55] [cursor=pointer]:
+            - img "Test1" [ref=e57]
+            - generic [ref=e58]:
+              - heading "Test1" [level=3] [ref=e59]
+              - paragraph [ref=e60]: This is test one
+              - generic [ref=e62]: Rs. 300
+        - link "Test1 Test1 This is test one Rs. 300" [ref=e63]:
+          - /url: /product/692e8f6aa12961fad548311d
+          - generic [ref=e64] [cursor=pointer]:
+            - img "Test1" [ref=e66]
+            - generic [ref=e67]:
+              - heading "Test1" [level=3] [ref=e68]
+              - paragraph [ref=e69]: This is test one
+              - generic [ref=e71]: Rs. 300
+        - link "Test 3 Test 3 This is Test 3 Rs. 22.99" [ref=e72]:
+          - /url: /product/692eafe6185fdc4737469535
+          - generic [ref=e73] [cursor=pointer]:
+            - img "Test 3" [ref=e75]
+            - generic [ref=e76]:
+              - heading "Test 3" [level=3] [ref=e77]
+              - paragraph [ref=e78]: This is Test 3
+              - generic [ref=e80]: Rs. 22.99
+        - link "Test 4 Test 4 This is test 4 Rs. 33.99" [ref=e81]:
+          - /url: /product/692eb485185fdc47374695f1
+          - generic [ref=e82] [cursor=pointer]:
+            - img "Test 4" [ref=e84]
+            - generic [ref=e85]:
+              - heading "Test 4" [level=3] [ref=e86]
+              - paragraph [ref=e87]: This is test 4
+              - generic [ref=e89]: Rs. 33.99
+        - link "Test 5 Sale Test 5 This is test 5 Rs. 60Save Rs. 6.00Rs. 54" [ref=e90]:
+          - /url: /product/692eb6f7185fdc4737469671
+          - generic [ref=e91] [cursor=pointer]:
+            - generic [ref=e92]:
+              - img "Test 5" [ref=e93]
+              - generic [ref=e94]: Sale
+            - generic [ref=e95]:
+              - heading "Test 5" [level=3] [ref=e96]
+              - paragraph [ref=e97]: This is test 5
+              - generic [ref=e98]:
+                - generic [ref=e99]: Rs. 60
+                - generic [ref=e100]: Save Rs. 6.00
+                - generic [ref=e101]: Rs. 54
+    - generic [ref=e103]:
+      - heading "Our Services" [level=2] [ref=e104]
+      - generic [ref=e105]:
+        - generic [ref=e106] [cursor=pointer]:
+          - img "YoYo" [ref=e108]
+          - generic [ref=e109]:
+            - heading "YoYo" [level=3] [ref=e110]
+            - paragraph [ref=e111]: This is Yoyo
+        - generic [ref=e112] [cursor=pointer]:
+          - img "Money Plant" [ref=e114]
+          - generic [ref=e115]:
+            - heading "Money Plant" [level=3] [ref=e116]
+            - paragraph [ref=e117]: Earn money everyday
+        - generic [ref=e118] [cursor=pointer]:
+          - img "Test" [ref=e120]
+          - generic [ref=e121]:
+            - heading "Test" [level=3] [ref=e122]
+            - paragraph [ref=e123]: Test Description
+    - contentinfo [ref=e124]:
+      - generic [ref=e125]:
+        - generic [ref=e127]:
+          - heading "Visit Our Nursery" [level=3] [ref=e128]
+          - generic [ref=e129]:
+            - generic [ref=e130]:
+              - img [ref=e131]
+              - generic [ref=e133]: 123 Tranquil Gardens Way, Meditation Valley, CA 90210
+            - generic [ref=e134]:
+              - img [ref=e135]
+              - generic [ref=e137]: (555) 123-BONSAI
+        - generic [ref=e139]:
+          - heading "Follow Us" [level=3] [ref=e140]
+          - generic [ref=e141]:
+            - link "Instagram" [ref=e142]:
+              - /url: https://instagram.com
+              - img [ref=e143]
+            - link "Facebook" [ref=e147]:
+              - /url: https://facebook.com
+              - img [ref=e148]
+            - link "YouTube" [ref=e150]:
+              - /url: https://youtube.com
+              - img [ref=e151]
+            - link "LinkedIn" [ref=e153]:
+              - /url: https://linkedin.com
+              - img [ref=e154]
+            - link "TikTok" [ref=e156]:
+              - /url: https://tiktok.com
+              - img [ref=e157]
+        - paragraph [ref=e160]: © 2025 Zen Bonsai. All rights reserved.
+```

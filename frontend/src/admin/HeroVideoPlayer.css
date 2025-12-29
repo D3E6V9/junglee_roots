@@ -1,0 +1,338 @@
+/* Hero Video Player */
+.hero {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Fallback gradient background */
+.hero-fallback-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #667d4a 0%, #8fa876 100%);
+  z-index: 0;
+  opacity: 0.3;
+}
+
+/* Video element */
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transform: scale(1);
+  transition: transform 8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero:hover .hero-video {
+  transform: scale(1.05);
+}
+
+/* Loading state */
+.hero.loading .hero-video {
+  opacity: 0.5;
+}
+
+/* Overlay backdrop */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  backdrop-filter: blur(2px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero:hover .hero-overlay {
+  background: linear-gradient(135deg, rgba(0, 40, 20, 0.3) 0%, rgba(0, 20, 10, 0.4) 50%, rgba(0, 0, 0, 0.5) 100%) !important;
+}
+
+/* Hero content base styles */
+.hero-content {
+  z-index: 3;
+  max-width: 600px;
+  text-align: center;
+  color: white;
+  padding: 2rem;
+  animation: fadeInUp 1s ease-out;
+}
+
+/* Text position variants */
+.hero-content-center {
+  position: relative;
+  transform: none;
+}
+
+.hero-content-top {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90%;
+}
+
+.hero-content-bottom {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90%;
+}
+
+/* Headings */
+.hero-heading {
+  font-size: 3.5rem;
+  margin: 0 0 1rem 0;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  line-height: 1.2;
+}
+
+.hero-subheading {
+  font-size: 1.3rem;
+  margin: 0 0 2rem 0;
+  opacity: 0.95;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+  line-height: 1.6;
+}
+
+/* CTA Button */
+.cta-button {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 1rem 2rem;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  display: inline-block;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cta-button:hover {
+  background: white;
+  color: #2c5530;
+  transform: translateY(-2px);
+  border-color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+/* Loading indicator */
+.hero-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error state */
+.hero-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+}
+
+.hero-error p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Admin edit button */
+.hero-edit-button {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 5;
+  background: linear-gradient(135deg, #667d4a 0%, #8fa876 100%);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.hero-edit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.hero-edit-button:active {
+  transform: translateY(0);
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .hero-heading {
+    font-size: 2.8rem;
+  }
+
+  .hero-subheading {
+    font-size: 1.1rem;
+  }
+
+  .cta-button {
+    padding: 0.85rem 1.75rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 80vh;
+  }
+
+  .hero-content {
+    padding: 1.5rem;
+  }
+
+  .hero-heading {
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-subheading {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-button {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .hero-edit-button {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.85rem;
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .hero-content-top {
+    top: 10%;
+  }
+
+  .hero-content-bottom {
+    bottom: 10%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    height: 60vh;
+  }
+
+  .hero-content {
+    padding: 1rem;
+    max-width: calc(100% - 2rem);
+  }
+
+  .hero-heading {
+    font-size: 1.6rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-subheading {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+
+  .cta-button {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.85rem;
+    border-radius: 40px;
+  }
+
+  .hero-edit-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .spinner {
+    width: 30px;
+    height: 30px;
+    border-width: 3px;
+  }
+
+  .hero-error {
+    padding: 1.5rem;
+    margin: 0 1rem;
+    font-size: 0.95rem;
+  }
+
+  .hero-error p {
+    font-size: 0.95rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .hero-edit-button {
+    display: none;
+  }
+}

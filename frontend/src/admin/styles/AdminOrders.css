@@ -1,0 +1,170 @@
+.admin-orders {
+    padding: 20px;
+}
+
+.admin-orders h2 {
+    color: #2c5530;
+    margin-bottom: 1.5rem;
+}
+
+.filters-container {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-end;
+}
+
+.filters-container .form-group {
+    min-width: 200px;
+}
+
+.filters-container .flex-grow-1 {
+    flex: 1;
+}
+
+.table {
+    margin-top: 1rem;
+    background: white;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px;
+}
+
+.table td {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+.customer-info {
+    max-width: 250px;
+}
+
+.customer-info div {
+    margin-bottom: 2px;
+}
+
+.customer-info .name {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.customer-info .email {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.customer-info .contact {
+    color: #777;
+    font-size: 0.85em;
+    margin-bottom: 0.25rem;
+}
+
+.customer-info .address {
+    color: #777;
+    font-size: 0.85em;
+    white-space: pre-wrap;
+}
+
+.customer-info i {
+    margin-right: 0.5rem;
+    color: #2c5530;
+}
+
+.product-name-column {
+    min-width: 150px;
+    font-weight: 600;
+}
+
+.product-name-bold {
+    color: #2c5530;
+    font-weight: 700;
+    font-size: 1.05em;
+    margin-bottom: 0.5rem;
+}
+
+.product-details {
+    position: relative;
+    min-width: 200px;
+}
+
+.product-name {
+    font-weight: 500;
+    color: #269979;
+    margin-bottom: 0.5rem;
+}
+
+.product-info {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 0.5rem;
+}
+
+.full-product-details {
+    background: #f8f9fa;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.full-product-details p {
+    margin-bottom: 0.5rem;
+    color: #666;
+}
+
+.full-product-details p:last-child {
+    margin-bottom: 0;
+}
+
+.subtotal {
+    font-size: 0.85em;
+    margin-top: 0.25rem;
+}
+
+.order-id {
+    font-family: monospace;
+    font-size: 0.9em;
+    color: #2c5530;
+    margin-bottom: 0.25rem;
+}
+
+.payment-status {
+    font-size: 0.8em;
+    color: #666;
+}
+
+.quantity {
+    text-align: center;
+}
+
+.plant-size {
+    font-weight: 500;
+    color: #8fa876;
+    text-align: center;
+}
+
+.price {
+    font-weight: 500;
+    text-align: right;
+    color: #2c5530;
+}
+
+.date {
+    font-size: 0.9em;
+    color: #666;
+    white-space: nowrap;
+}
+
+.pagination {
+    margin-top: 2rem;
+    justify-content: center;
+}
+
+.badge {
+    font-size: 0.85em;
+    padding: 8px 12px;
+}

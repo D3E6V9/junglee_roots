@@ -1,0 +1,175 @@
+import React, { useState } from 'react';
+
+export default function AuthModal({ onClose, enableGoogleOAuth = false, enableForgotPassword = false }) {
+  const [view, setView] = useState('login'); // 'login' | 'signup' | 'forgot'
+  const [error, setError] = useState('');
+  const { login } = require('../context/AuthContext');
+
+  // Login handler
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setError('');
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+    try {
+      const res = await fetch(process.env.REACT_APP_API_URL + '/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (res.ok && data.token) {
+        login(data.user, data.token);
+        onClose();
+      } else {
+        setError(data.message || 'Login failed');
+      }
+    } catch (err) {
+      setError('Network error');
+    }
+  };
+
+  // Signup handler
+  const handleSignup = async (e) => {
+    e.preventDefault();
+    setError('');
+    const username = e.target.username.value;
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+    try {
+      const res = await fetch(process.env.REACT_APP_API_URL + '/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, email, password })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setView('login');
+      } else {
+        setError(data.message || 'Signup failed');
+      }
+    } catch (err) {
+      setError('Network error');
+    }
+  };
+
+  // Forgot password handler
+  const [resetToken, setResetToken] = useState('');
+  const [resetStep, setResetStep] = useState(1); // 1: request, 2: reset
+  const [emailForReset, setEmailForReset] = useState('');
+  const handleForgot = async (e) => {
+    e.preventDefault();
+    setError('');
+    const email = e.target.email.value;
+    setEmailForReset(email);
+    try {
+      const res = await fetch(process.env.REACT_APP_API_URL + '/auth/forgot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setResetStep(2);
+        setResetToken('');
+        setError('Check your email for the reset link (demo: see server log)');
+      } else {
+        setError(data.message || 'Error sending reset link');
+      }
+    } catch (err) {
+      setError('Network error');
+    }
+  };
+
+  // Reset password handler
+  const handleReset = async (e) => {
+    e.preventDefault();
+    setError('');
+    const token = e.target.token.value;
+    const password = e.target.password.value;
+    try {
+      const res = await fetch(process.env.REACT_APP_API_URL + '/auth/reset/' + token, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setView('login');
+        setError('Password reset successful. You can now log in.');
+      } else {
+        setError(data.message || 'Error resetting password');
+      }
+    } catch (err) {
+      setError('Network error');
+    }
+  };
+
+  return (
+    <div className="modal-overlay" style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', background: 'rgba(0,0,0,0.3)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div className="modal-content" style={{ background: 'white', padding: '2rem', borderRadius: '12px', minWidth: '320px', boxShadow: '0 2px 24px rgba(0,0,0,0.15)' }}>
+        {view === 'login' && (
+          <>
+            <h2 style={{ marginBottom: '1rem' }}>Login</h2>
+            <form onSubmit={handleLogin}>
+              <input name="email" type="email" placeholder="Email" style={{ width: '100%', marginBottom: 8, padding: 8 }} required />
+              <input name="password" type="password" placeholder="Password" style={{ width: '100%', marginBottom: 8, padding: 8 }} required />
+              <button type="submit" style={{ width: '100%', background: '#5a8a5a', color: 'white', border: 'none', borderRadius: '8px', padding: '0.5rem', fontWeight: 600 }}>Login</button>
+            </form>
+            {error && <div style={{ color: 'red', marginTop: 8 }}>{error}</div>}
+            <button onClick={() => setView('signup')} style={{ marginTop: 8, background: 'none', border: 'none', color: '#5a8a5a', cursor: 'pointer' }}>Sign up</button>
+            {enableForgotPassword && (
+              <button onClick={() => setView('forgot')} style={{ marginTop: 8, background: 'none', border: 'none', color: '#5a8a5a', cursor: 'pointer' }}>Forgot password?</button>
+            )}
+            {enableGoogleOAuth && (
+              <>
+                <hr style={{ margin: '1rem 0' }} />
+                <button
+                  style={{ width: '100%', background: '#4285F4', color: 'white', border: 'none', borderRadius: '8px', padding: '0.5rem', fontWeight: 600 }}
+                  onClick={() => {
+                    window.location.href = 'http://localhost:5000/auth/google';
+                  }}
+                >
+                  Login with Google
+                </button>
+              </>
+            )}
+          </>
+        )}
+        {view === 'signup' && (
+          <>
+            <h2 style={{ marginBottom: '1rem' }}>Sign Up</h2>
+            <form onSubmit={handleSignup}>
+              <input name="username" type="text" placeholder="Username" style={{ width: '100%', marginBottom: 8, padding: 8 }} required />
+              <input name="email" type="email" placeholder="Email" style={{ width: '100%', marginBottom: 8, padding: 8 }} required />
+              <input name="password" type="password" placeholder="Password" style={{ width: '100%', marginBottom: 8, padding: 8 }} required />
+              <button type="submit" style={{ width: '100%', background: '#5a8a5a', color: 'white', border: 'none', borderRadius: '8px', padding: '0.5rem', fontWeight: 600 }}>Sign Up</button>
+            </form>
+            {error && <div style={{ color: 'red', marginTop: 8 }}>{error}</div>}
+            <button onClick={() => setView('login')} style={{ marginTop: 8, background: 'none', border: 'none', color: '#5a8a5a', cursor: 'pointer' }}>Back to Login</button>
+          </>
+        )}
+        {view === 'forgot' && (
+          <>
+            <h2 style={{ marginBottom: '1rem' }}>Reset Password</h2>
+            {resetStep === 1 ? (
+              <form onSubmit={handleForgot}>
+                <input name="email" type="email" placeholder="Your email" style={{ width: '100%', marginBottom: 8, padding: 8 }} required />
+                <button type="submit" style={{ width: '100%', background: '#5a8a5a', color: 'white', border: 'none', borderRadius: '8px', padding: '0.5rem', fontWeight: 600 }}>Send Reset Link</button>
+              </form>
+            ) : (
+              <form onSubmit={handleReset}>
+                <input name="token" type="text" placeholder="Paste reset token from email (demo: see server log)" style={{ width: '100%', marginBottom: 8, padding: 8 }} required />
+                <input name="password" type="password" placeholder="New password" style={{ width: '100%', marginBottom: 8, padding: 8 }} required />
+                <button type="submit" style={{ width: '100%', background: '#5a8a5a', color: 'white', border: 'none', borderRadius: '8px', padding: '0.5rem', fontWeight: 600 }}>Reset Password</button>
+              </form>
+            )}
+            {error && <div style={{ color: 'red', marginTop: 8 }}>{error}</div>}
+            <button onClick={() => setView('login')} style={{ marginTop: 8, background: 'none', border: 'none', color: '#5a8a5a', cursor: 'pointer' }}>Back to Login</button>
+          </>
+        )}
+        <button onClick={onClose} style={{ marginTop: '1rem', background: '#5a8a5a', color: 'white', border: 'none', borderRadius: '12px', padding: '0.5rem 1.2rem', cursor: 'pointer' }}>Close</button>
+      </div>
+    </div>
+  );
+}

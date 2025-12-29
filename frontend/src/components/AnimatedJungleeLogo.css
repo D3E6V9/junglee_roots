@@ -1,0 +1,59 @@
+:root{--junglee-color:#163007;--junglee-accent:#e6ffd0;--letter-size:42px;--letter-spacing:0.02em}
+.junglee-logo{display:flex;align-items:center;gap:6px;height:auto}
+.junglee-logo .junglee-letter{display:inline-block;font-weight:700;color:var(--junglee-color);font-family: 'Georgia', 'Times New Roman', serif;font-size:var(--letter-size);line-height:1;transform-origin:center bottom;opacity:0;text-shadow:0 2px 8px rgba(0,0,0,0.45)}
+
+/* Per-letter drop with squash/stretch, stagger using --i */
+.junglee-logo .junglee-letter{
+  animation: drop 700ms cubic-bezier(.2,.9,.3,1) var(--delay) both, settle 900ms cubic-bezier(.2,.9,.3,1) calc(var(--delay) + 700ms) both, wiggle 900ms ease-in-out calc(var(--delay) + 1400ms) both;
+}
+
+/* CSS custom property fallback if no delay provided */
+.junglee-logo .junglee-letter{--delay: calc(var(--i) * 110ms)}
+
+@keyframes drop{
+  0%{transform: translateY(-180%) scaleY(0.9) scaleX(1.05); opacity:0}
+  60%{transform: translateY(8%) scaleY(1.15) scaleX(0.95); opacity:1}
+  80%{transform: translateY(-4%) scaleY(0.95) scaleX(1.02)}
+  100%{transform: translateY(0) scaleY(1) scaleX(1)}
+}
+
+@keyframes settle{
+  0%{transform: translateY(0) scaleY(1) scaleX(1)}
+  60%{transform: translateY(-6%) scaleY(0.96) scaleX(1.03)}
+  100%{transform: translateY(0) scaleY(1) scaleX(1)}
+}
+
+/* final playful wiggle for whole word — use delays to start after letters land */
+@keyframes wiggle{
+  0%{transform: rotate(0deg)}
+  15%{transform: rotate(-6deg)}
+  30%{transform: rotate(6deg)}
+  45%{transform: rotate(-4deg)}
+  60%{transform: rotate(4deg)}
+  80%{transform: rotate(-1.5deg)}
+  100%{transform: rotate(0)}
+}
+
+/* Make the entire logo do a subtle side-to-side using the last animation stage */
+.junglee-logo.wiggle-target{animation: final-wiggle 1300ms ease-in-out 1600ms both}
+@keyframes final-wiggle{
+  0%{transform: translateX(0)}
+  20%{transform: translateX(-4px)}
+  40%{transform: translateX(3px)}
+  60%{transform: translateX(-2px)}
+  100%{transform: translateX(0)}
+}
+
+/* Responsive scaling and styling for navbar */
+.navbar .junglee-logo{height:64px}
+
+/* Adjust letter size for different viewports */
+@media (max-width: 1100px){:root{--letter-size:36px}}
+@media (max-width: 900px){:root{--letter-size:30px}}
+@media (max-width: 520px){:root{--letter-size:24px}}
+
+/* Accessibility: reduce motion if user prefers reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .junglee-logo .junglee-letter{animation:none;opacity:1;transform:none}
+  .junglee-logo{animation:none}
+}

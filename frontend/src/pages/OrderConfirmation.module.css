@@ -1,0 +1,194 @@
+/* Order Confirmation Page Wrapper - Positioned above interactive background */
+.orderConfirmationPageWrapper {
+  position: relative;
+  z-index: 2;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 72px auto 0 auto;
+  padding: 2rem 1rem;
+}
+
+.confirmation {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 2rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  color: #2c5530;
+  margin-bottom: 1rem;
+}
+
+.checkmark {
+  width: 64px;
+  height: 64px;
+  background: #8fa876;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 32px;
+  margin: 0 auto;
+}
+
+.orderInfo {
+  margin: 2rem 0;
+}
+
+.orderInfo h2 {
+  color: #2c5530;
+  margin-bottom: 0.5rem;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background: #f0f4f0;
+  border-radius: 16px;
+  color: #2c5530;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+.items {
+  margin: 1.5rem 0;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f0f4f0;
+}
+
+.itemInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.quantity {
+  color: #666;
+  font-weight: 500;
+}
+
+.name {
+  font-weight: 500;
+}
+
+.selectedSize,
+.selectedPlanter,
+.selectedColor {
+  font-size: 0.85rem;
+  color: #8fa876;
+  font-weight: 500;
+  display: block;
+  margin-top: 0.25rem;
+  padding-left: 1.5rem;
+}
+
+.price {
+  color: #2c5530;
+  font-weight: 600;
+}
+
+.totals {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: #f8f9f7;
+  border-radius: 8px;
+}
+
+.totals > div {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.5rem 0;
+}
+
+.total {
+  font-weight: 600;
+  color: #2c5530;
+  font-size: 1.1rem;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.shipping {
+  margin: 1.5rem 0;
+}
+
+.shipping h3 {
+  color: #2c5530;
+  margin-bottom: 0.5rem;
+}
+
+.shipping p {
+  color: #666;
+  margin: 0.25rem 0;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  justify-content: center;
+}
+
+.viewOrders,
+.continueShopping {
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.viewOrders {
+  background: #8fa876;
+  color: white;
+}
+
+.viewOrders:hover {
+  background: #7a9665;
+}
+
+.continueShopping {
+  background: #f0f4f0;
+  color: #2c5530;
+}
+
+.continueShopping:hover {
+  background: #e0e8e0;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 2rem;
+}
+
+.error h2 {
+  color: #e53935;
+  margin-bottom: 1rem;
+}
+
+.link {
+  color: #8fa876;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
