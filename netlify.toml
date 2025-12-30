@@ -17,7 +17,7 @@
 # Proxy API calls to backend
 [[redirects]]
   from = "/api/*"
-  to = "https://YOUR-BACKEND-URL/api/:splat"
+  to = "https://jungleeroots-production.up.railway.app/api/:splat"
   status = 200
   force = true
 
