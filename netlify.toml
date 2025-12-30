@@ -1,0 +1,38 @@
+[build]
+  base = "frontend/"
+  command = "npm install && npm run build"
+  publish = "frontend/build"
+
+[dev]
+  directory = "frontend/"
+  command = "npm start"
+  port = 3000
+
+# SPA fallback for React Router - MUST BE LAST
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Proxy API calls to backend
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-BACKEND-URL/api/:splat"
+  status = 200
+  force = true
+
+[context.production]
+  command = "npm run build"
+  publish = "build/"
+
+[context.develop]
+  command = "npm start"
+
+# Headers for security and API calls
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Access-Control-Allow-Origin = "*"
